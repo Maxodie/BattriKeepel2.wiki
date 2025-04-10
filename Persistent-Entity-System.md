@@ -47,6 +47,7 @@ or
 ```c#
 public EntityID GetEntity<TEntity>(TEntity entityToGet) where TEntity : IGameEntity
 ```
+***
 
 ### EXEMPLE :
 ```c#
