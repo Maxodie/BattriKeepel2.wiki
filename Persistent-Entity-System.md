@@ -21,11 +21,11 @@ public EntityID CreatePersistentEntity<TEntity>(out TEntity outEntity, params ob
 
 ### Verify the existence of a persistent entity :
 ```c#
-public bool IsEntityExisting(EntityID id)
+public bool Exists(EntityID id)
 ```
 or
 ```c#
-public bool IsEntityExisting<TEntity>(TEntity entityToCheck) where TEntity : IGameEntity
+public bool Exists<TEntity>(TEntity entityToCheck) where TEntity : IGameEntity
 ```
 ***
 
