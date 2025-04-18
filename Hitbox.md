@@ -1,6 +1,7 @@
 # Hitbox class
 The hitbox class is a class created to simplify the creation and maintenance as well as the collision behaviors of the Entities hitboxes.
 It is a *System.Serializable* class, meaning its Serialized Fields will display in the editor if it is in a *MonoBehaviour* class.
+
 It has 2 methods you need to know in order to use it:
 - Init(Transform transform);
 - BindOnCollision(UnityAction<Transform> action);
@@ -42,3 +43,13 @@ public class TestEntity : Entity {
     }
 }
 ```
+## Editor
+In the Editor, the hitbox class looks like that:
+![image](https://github.com/user-attachments/assets/62836337-26fe-41cb-b4c6-566b94ab2f8e)
+The first field is the type of hitbox. You can chose between:
+- Circle
+- Rectangular Parallelepiped
+![image](https://github.com/user-attachments/assets/395e7e15-965a-435e-b1f0-2a36340ed35a)
+
+Depending on the type you chose, you will have to fill some info to the hitbox.
+I'm sure you can figure it out tho.
