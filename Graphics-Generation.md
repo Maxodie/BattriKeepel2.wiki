@@ -10,11 +10,11 @@ GraphicsManager.Get()
 ### Create a visual in Unity
 you can either generate a visual based on a GameObject prefab or a parent script in a prefab
 ```c#
-public TGraphicsScript GenerateVisualInfos<TGraphicsScript>(GameEntityGraphics graphicsPrefab, Transform transform, bool isChild = true, bool dontDestroyOnLoad = false) where TGraphicsScript : GameEntityGraphics
+public TGraphicsScript GenerateVisualInfos<TGraphicsScript>(GameEntityGraphics graphicsPrefab, Transform transform, IGameEntity owner, bool isChild = true, bool dontDestroyOnLoad = false) where TGraphicsScript : GameEntityGraphics
 ```
 or
 ```c#
-public GameObject GenerateVisualInfos(GameObject graphicsPrefab, Transform transform, bool isChild = true, bool dontDestroyOnLoad = false)
+public GameObject GenerateVisualInfos(GameObject graphicsPrefab, Transform transform, IGameEntity owner, bool isChild = true, bool dontDestroyOnLoad = false)
 ```
 ***
 
@@ -34,16 +34,16 @@ public class BossGraphics : GameEntityGraphics
 ```
 in BossManager.cs
 ```c#
-public class Projectil
+public class Projectil : IGameEntity
 {
     Projectil(GameObject projectilVisualAsGameObject, Transform spawnLocation)
     {
-        GraphicsManager.Get().GenerateVisualInfos(projectilVisualAsGameObject, spawnLocation, false);
+        GraphicsManager.Get().GenerateVisualInfos(projectilVisualAsGameObject, spawnLocation, this, false);
     }
 }
 
 
-class BossEntity
+class BossEntity : IGameEntity
 {
     SO_BossData data;
 
@@ -56,7 +56,7 @@ class BossEntity
         data = newData;
         //BossGraphics bossGrpahics; a script taken from a prefab in order to generate the prefab and storing the scirpt
 
-        entityGraphics = GraphicsManager.Get().GenerateVisualInfos<BossGraphics>(data.bossGraphics, spawnLocation);
+        entityGraphics = GraphicsManager.Get().GenerateVisualInfos<BossGraphics>(data.bossGraphics, spawnLocation, this);
     }
 
     public void TakeDamage(int amount)
