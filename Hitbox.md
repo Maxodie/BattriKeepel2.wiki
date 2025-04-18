@@ -4,6 +4,7 @@ It is a *System.Serializable* class, meaning its Serialized Fields will display 
 It has 2 methods you need to know in order to use it:
 - Init(Transform transform);
 - BindOnCollision(UnityAction<Transform> action);
+
 See **Use -> Code** for their respective uses.
 
 # Use
