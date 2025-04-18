@@ -45,10 +45,12 @@ public class TestEntity : Entity {
 ```
 ## Editor
 In the Editor, the hitbox class looks like that:
+
 ![image](https://github.com/user-attachments/assets/62836337-26fe-41cb-b4c6-566b94ab2f8e)
 The first field is the type of hitbox. You can chose between:
 - Circle
 - Rectangular Parallelepiped
+
 ![image](https://github.com/user-attachments/assets/395e7e15-965a-435e-b1f0-2a36340ed35a)
 
 Depending on the type you chose, you will have to fill some info to the hitbox.
