@@ -7,13 +7,13 @@ The gameManager abstract class require to override the function
 ```c#
 protected override void OnUIManagerCreated() {}
 ```
-the `OnUIManagerCreated()` function is called on the <u><b>Awake</b></u> after the creation of the UIManager variable.<br>
-You are supposed to Generate the game UI in this function.<br>
+the `OnUIManagerCreated()` function is called on the <u><b>Awake</b></u><br>
+You are supposed to Generate the first game UI in this function.<br>
 <br>
 All the <b>Generated data</b> is must be a child of an SO_UIData.<br>
 You can use the function 
 ```c#
-GenerateUIData(SO_UIData data, Transform parentTr);
+public static UIDataResult GenerateUIData(SO_UIData data, Transform parentTr);
 ``` 
 ***
 
@@ -22,12 +22,12 @@ GenerateUIData(SO_UIData data, Transform parentTr);
 // In MainMenuManager.cs
 public class MainMenuManager : GameManager
 {
-    [SerializeField] SO_UIBossMenu m_uiBossMenu;
     [SerializeField] Transform m_mainMenuCanvasTr;
+    [SerializeFiled] SO_UIBossMenu m_uiBossMenu;
 
     protected override void OnUIManagerCreated()
     {
-        m_uiManager.GenerateUIData(m_uiBossMenu, m_mainMenuCanvasTr);
+        UIManager.GenerateUIData(m_uiBossMenu, m_mainMenuCanvasTr);
     }
 }
 
