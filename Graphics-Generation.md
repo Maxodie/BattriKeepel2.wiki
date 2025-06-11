@@ -16,6 +16,11 @@ or
 ```c#
 public GameObject GenerateVisualInfos(GameObject graphicsPrefab, Transform transform, IGameEntity owner, bool isChild = true, bool dontDestroyOnLoad = false)
 ```
+or
+```c#
+public TGraphicsScript GenerateVisualInfos<TGraphicsScript>(GameEntityGraphics graphicsPrefab, SpawnDir spawnDir, Vector3 locationOffset, Quaternion rotation, IGameEntity owner, bool isChild = true, bool dontDestroyOnLoad = false) where TGraphicsScript : GameEntityGraphics
+
+```
 ***
 
 ### EXEMPLE :
